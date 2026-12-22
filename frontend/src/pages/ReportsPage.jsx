@@ -9,17 +9,18 @@ export default function ReportsPage() {
   const [generating, setGenerating] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const reportFarmId = activeFarmId || selectedFarmId || farms[0]?.id || "";
 
   const handleDownload = async () => {
-    if (!activeFarmId) return;
+    if (!reportFarmId) return;
     setGenerating(true);
     setSuccess(false);
     setError("");
     try {
-      const res = await api.get(`/reports/download-pdf?farm_id=${activeFarmId}`, {
+      const res = await api.get(`/reports/download-pdf?farm_id=${reportFarmId}`, {
         responseType: "blob",
       });
-      const farm = farms.find((f) => f.id === Number(activeFarmId));
+      const farm = farms.find((f) => f.id === Number(reportFarmId));
       const farmName = farm ? farm.farm_name.replace(/\s+/g, "_") : "Farm";
       const today = new Date().toISOString().split("T")[0].replace(/-/g, "");
       const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
@@ -51,7 +52,7 @@ export default function ReportsPage() {
         <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-2xl border border-slate-200 shadow-xs self-start sm:self-auto">
           <span className="text-xs font-bold text-slate-400">Farm:</span>
           <select
-            value={activeFarmId}
+            value={reportFarmId}
             onChange={(e) => setActiveFarmId(e.target.value)}
             className="text-xs font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer"
           >
@@ -87,7 +88,7 @@ export default function ReportsPage() {
 
         <button
           onClick={handleDownload}
-          disabled={generating || !activeFarmId}
+          disabled={generating || !reportFarmId}
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#064e3b] text-white text-sm font-bold rounded-2xl hover:bg-emerald-800 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
         >
           {generating ? (

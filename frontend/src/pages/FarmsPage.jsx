@@ -29,7 +29,7 @@ export default function FarmsPage() {
     village: '',
     district: '',
     farm_area: '',
-    soil_type: 'Alluvial Loam',
+    soil_type: '',
     sugarcane_variety: 'Co 86032 (Nayana)',
     planting_date: new Date().toISOString().split('T')[0],
     irrigation_type: 'Drip Irrigation',
@@ -38,7 +38,30 @@ export default function FarmsPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const soilOptions = ['Alluvial Loam', 'Black Clay', 'Red Sandy', 'Clay Loam', 'Laterite'];
+  const normalizeSoilType = (value) => {
+    if (!value) return '';
+
+    const normalized = String(value).trim().toLowerCase();
+    const lookup = {
+      'alluvial soil': 'Alluvial Soil',
+      'alluvial loam': 'Alluvial Soil',
+      'black soil': 'Black Soil',
+      'black clay': 'Black Soil',
+      'red soil': 'Red Soil',
+      'red sandy': 'Red Soil',
+      'loamy soil': 'Loamy Soil',
+      'loam': 'Loamy Soil',
+      'clay soil': 'Clay Soil',
+      'clay loam': 'Clay Soil',
+      'sandy soil': 'Sandy Soil',
+      'sandy': 'Sandy Soil',
+      'laterite': 'Loamy Soil',
+    };
+
+    return lookup[normalized] || value;
+  };
+
+  const soilOptions = ['Alluvial Soil', 'Black Soil', 'Red Soil', 'Loamy Soil', 'Clay Soil', 'Sandy Soil'];
   const varietyOptions = [
     'Co 86032 (Nayana)',
     'Co 0238 (Karan 4)',
@@ -64,7 +87,7 @@ export default function FarmsPage() {
       village: '',
       district: '',
       farm_area: '',
-      soil_type: 'Alluvial Loam',
+      soil_type: '',
       sugarcane_variety: 'Co 86032 (Nayana)',
       planting_date: new Date().toISOString().split('T')[0],
       irrigation_type: 'Drip Irrigation',
@@ -81,7 +104,7 @@ export default function FarmsPage() {
       village: farm.village,
       district: farm.district,
       farm_area: farm.farm_area.toString(),
-      soil_type: farm.soil_type,
+      soil_type: normalizeSoilType(farm.soil_type),
       sugarcane_variety: farm.sugarcane_variety,
       planting_date: farm.planting_date,
       irrigation_type: farm.irrigation_type,
@@ -399,10 +422,12 @@ export default function FarmsPage() {
                     Soil Type
                   </label>
                   <select
+                    required
                     value={formData.soil_type}
                     onChange={(e) => setFormData({ ...formData, soil_type: e.target.value })}
                     className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
                   >
+                    <option value="" disabled>Select Soil Type</option>
                     {soilOptions.map(s => (
                       <option key={s} value={s}>{s}</option>
                     ))}

@@ -1,4 +1,6 @@
 import datetime
+import os
+import secrets
 from typing import Optional
 import bcrypt
 from jose import JWTError, jwt
@@ -9,7 +11,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models.user import User
 
-SECRET_KEY = "caneguard-ai-super-secret-key-production-grade"
+SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_urlsafe(32)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
 

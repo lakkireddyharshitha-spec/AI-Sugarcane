@@ -29,6 +29,9 @@ backend/*.db
 backend/*.sqlite
 backend/*.sqlite3
 reports/*
+uploads/*
+!uploads/sample_healthy_leaf.jpg
+!uploads/sample_mosaic_leaf.jpg
 
 # Editor and operating-system files
 .vscode/

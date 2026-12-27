@@ -46,6 +46,55 @@ In PowerShell, generate a value with:
 ```powershell
 $env:SECRET_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
+Sugarcane_Project/
+│
+├── backend/
+│   │
+│   ├── main.py
+│   ├── caneguard.db
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── requirements.txt
+│   │
+│   ├── routers/
+│   │   ├── auth.py
+│   │   ├── prediction.py
+│   │   └── dashboard.py
+│   │
+│   ├── ml_models/
+│   │   └── lstm_growth_model.py
+│   │
+│   └── __pycache__/
+│
+├── frontend/
+│   │
+│   ├── public/
+│   │
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   └── index.html
+│
+├── dataset/
+│   ├── class_mapping.json
+│   └── preprocessed_dataset.111.csv
+│
+├── ml_models/
+│   └── lstm_growth_model.py
+│
+├── .venv/
+├── .gitignore
+└── README.md
+
 
 ### 1. Backend
 
